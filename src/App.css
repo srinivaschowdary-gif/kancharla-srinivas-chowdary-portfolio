@@ -1,0 +1,69 @@
+
+/* Portfolio application styles */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Prevent unwanted horizontal scrolling */
+
+main {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Responsive section spacing */
+
+section {
+  width: 100%;
+  scroll-margin-top: 90px;
+}
+
+/* Responsive text wrapping */
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+/* Responsive media */
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  section {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  section {
+    scroll-margin-top: 72px;
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
