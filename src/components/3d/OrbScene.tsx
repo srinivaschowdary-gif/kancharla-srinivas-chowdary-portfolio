@@ -1,150 +1,40 @@
 
-import { Suspense, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles } from "@react-three/drei";
-import * as THREE from "three";
-
-function GlassOrb() {
-  const orbRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
-
-  useFrame((state, delta) => {
-    if (orbRef.current) {
-      orbRef.current.rotation.y += delta * 0.18;
-      orbRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.3) * 0.12;
-
-      orbRef.current.position.x =
-        THREE.MathUtils.lerp(
-          orbRef.current.position.x,
-          state.pointer.x * 0.18,
-          0.04
-        );
-
-      orbRef.current.position.y =
-        THREE.MathUtils.lerp(
-          orbRef.current.position.y,
-          state.pointer.y * 0.12,
-          0.04
-        );
-    }
-
-    if (ringRef.current) {
-      ringRef.current.rotation.z += delta * 0.12;
-    }
-  });
-
-  return (
-    <group>
-      {/* Main glass sphere */}
-      <mesh ref={orbRef}>
-        <sphereGeometry args={[1.35, 96, 96]} />
-        <meshPhysicalMaterial
-          color="#B78AFF"
-          metalness={0.15}
-          roughness={0.08}
-          transmission={0.92}
-          thickness={1.8}
-          ior={1.35}
-          transparent
-          opacity={0.95}
-          clearcoat={1}
-          clearcoatRoughness={0.05}
-          envMapIntensity={1.5}
-        />
-      </mesh>
-
-      {/* Inner glowing core */}
-      <mesh scale={0.62}>
-        <sphereGeometry args={[1.35, 64, 64]} />
-        <meshBasicMaterial
-          color="#8B5CF6"
-          transparent
-          opacity={0.2}
-        />
-      </mesh>
-
-      {/* Orbital ring */}
-      <mesh ref={ringRef} rotation={[1.1, 0.3, 0]}>
-        <torusGeometry args={[1.85, 0.012, 16, 160]} />
-        <meshBasicMaterial
-          color="#C084FC"
-          transparent
-          opacity={0.8}
-        />
-      </mesh>
-
-      {/* Second orbital ring */}
-      <mesh rotation={[0.5, 1.1, 0.8]}>
-        <torusGeometry args={[2.0, 0.008, 12, 160]} />
-        <meshBasicMaterial
-          color="#8B5CF6"
-          transparent
-          opacity={0.5}
-        />
-      </mesh>
-    </group>
-  );
-}
-
-function OrbContents() {
-  return (
-    <>
-      <ambientLight intensity={1.5} />
-
-      <pointLight
-        position={[4, 4, 5]}
-        intensity={35}
-        color="#C084FC"
-      />
-
-      <pointLight
-        position={[-4, -2, 3]}
-        intensity={25}
-        color="#7C3AED"
-      />
-
-      <pointLight
-        position={[0, 3, -4]}
-        intensity={20}
-        color="#FFFFFF"
-      />
-
-      <Float
-        speed={1.5}
-        rotationIntensity={0.15}
-        floatIntensity={0.35}
-      >
-        <GlassOrb />
-      </Float>
-
-      <Sparkles
-        count={100}
-        scale={5}
-        size={2}
-        speed={0.4}
-        color="#C084FC"
-        opacity={0.8}
-      />
-    </>
-  );
-}
-
 export default function OrbScene() {
   return (
-    <div className="h-full w-full">
-      <Canvas
-        camera={{ position: [0, 0, 7], fov: 40 }}
-        dpr={[1, 1.5]}
-        gl={{
-          antialias: true,
-          alpha: true,
-          powerPreference: "high-performance",
-        }}
-      >
-        <Suspense fallback={null}>
-          <OrbContents />
-        </Suspense>
-      </Canvas>
+    <div className="relative flex h-full w-full items-center justify-center overflow-visible">
+
+      {/* Background purple glow */}
+      <div className="absolute h-[280px] w-[280px] rounded-full bg-purple-600/30 blur-[90px] sm:h-[380px] sm:w-[380px]" />
+
+      {/* Rotating outer ring */}
+      <div className="absolute h-[290px] w-[290px] animate-[spin_18s_linear_infinite] rounded-full border border-purple-400/30 sm:h-[390px] sm:w-[390px]" />
+
+      {/* Second rotating ring */}
+      <div className="absolute h-[320px] w-[320px] animate-[spin_25s_linear_infinite_reverse] rounded-full border border-dashed border-violet-400/30 sm:h-[420px] sm:w-[420px]" />
+
+      {/* Decorative glowing dots */}
+      <div className="absolute left-[15%] top-[20%] h-3 w-3 animate-pulse rounded-full bg-purple-400 shadow-[0_0_20px_#c084fc]" />
+      <div className="absolute bottom-[18%] right-[15%] h-2 w-2 animate-pulse rounded-full bg-violet-300 shadow-[0_0_20px_#a78bfa]" />
+
+      {/* Profile image */}
+      <div className="group relative z-10 h-[250px] w-[250px] animate-[float_5s_ease-in-out_infinite] sm:h-[320px] sm:w-[320px]">
+
+        {/* Glowing border */}
+        <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-purple-400 via-violet-600 to-fuchsia-400 opacity-80 blur-md transition duration-500 group-hover:opacity-100" />
+
+        {/* Image container */}
+        <div className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-purple-300/70 bg-[#17102b] shadow-[0_0_50px_rgba(139,92,246,0.35)]">
+
+          <img
+            src="/public/profile.jpeg"
+            alt="KANCHARLA SRINIVAS CHOWDARY"
+            className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+          />
+
+          {/* Subtle image overlay */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent" />
+        </div>
+      </div>
     </div>
   );
 }
