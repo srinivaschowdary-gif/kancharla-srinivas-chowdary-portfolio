@@ -45,18 +45,13 @@ export default function CommandPalette() {
     setQuery("");
 
     if (section === "resume") {
-  const link = document.createElement("a");
-
-  link.href = "/public/My_Resume.pdf";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-
-  return;
-}
+      window.open(
+        "/My_Resume.pdf",
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
 
     window.location.hash = section;
   };
