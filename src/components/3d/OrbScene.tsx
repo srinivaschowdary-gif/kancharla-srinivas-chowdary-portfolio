@@ -26,7 +26,7 @@ export default function OrbScene() {
         <div className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-purple-300/70 bg-[#17102b] shadow-[0_0_50px_rgba(139,92,246,0.35)]">
 
           <img
-            src="/public/profile.jpeg"
+            src="/public/profile.jpg"
             alt="KANCHARLA SRINIVAS CHOWDARY"
             className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
           />
